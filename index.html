@@ -1,1 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#07110d">
+  <title>EarnHub</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: #07110d;
+      color: #f3f7f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 18px 16px 96px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+    }
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      color: #75f5a4;
+      letter-spacing: -0.4px;
+    }
+    .badge {
+      background: rgba(117, 245, 164, 0.12);
+      border: 1px solid rgba(117, 245, 164, 0.25);
+      color: #75f5a4;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.6px;
+    }
+    h1 { font-size: 24px; font-weight: 700; margin: 22px 0 6px; letter-spacing: -0.5px; }
+    p { color: #8fa399; font-size: 14px; margin: 0; line-height: 1.5; }
+    .balance {
+      background: linear-gradient(145deg, #16492f 0%, #0d2419 100%);
+      padding: 22px;
+      border-radius: 22px;
+      margin-top: 20px;
+      border: 1px solid rgba(117, 245, 164, 0.28);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .balance small { color: #a7cbb7; font-size: 12px; font-weight: 500; display: block; }
+    .amount { font-size: 36px; font-weight: 800; margin: 8px 0; color: #ffffff; letter-spacing: -1px; }
+    .amount span { color: #75f5a4; }
+    .pill {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #9ec2ae;
+    }
+    .section { margin-top: 26px; }
+    .section h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #dce8e2; }
+    .tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .task {
+      background: #0e1a15;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid #1c3329;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .task:active { transform: scale(0.97); border-color: #75f5a4; }
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(117, 245, 164, 0.12);
+      border: 1px solid rgba(117, 245, 164, 0.25);
+      color: #75f5a4;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .task b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 4px; color: #f3f7f5; }
+    .task span { color: #7e9489; font-size: 12px; display: block; }
+    .list-card {
+      background: #0e1a15;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid #1c3329;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .list-left { display: flex; align-items: center; gap: 12px; }
+    .btn-claim {
+      background: #75f5a4;
+      color: #07110d;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-claim:disabled { background: #1e332a; color: #6c8579; }
+    .note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #546b60;
+      margin-top: 24px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(11, 22, 17, 0.96);
+      border-top: 1px solid #1b3027;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 6px 16px;
+      z-index: 100;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #6c8579;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+    .nav-btn.active {
+      color: #75f5a4;
+      background: rgba(117, 245, 164, 0.1);
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">✦ EarnHub</div>
+    <div class="badge">GLOBAL DEMO</div>
+  </header>
+
+  <div id="home" class="page active">
+    <h1 id="greeting">Welcome to EarnHub!</h1>
+    <p>Explore opportunities. Complete demo tasks. Grow.</p>
+    <div class="balance">
+      <small>Your demo EHP balance</small>
+      <div class="amount"><span id="points">100</span> EHP</div>
+      <div class="pill">Demo points only · No cash value</div>
+    </div>
+    <div class="section">
+      <h2>Explore EarnHub</h2>
+      <div class="tasks">
+        <div class="task" onclick="switchTab('tasks')">
+          <div class="icon-box">01</div>
+          <b>Daily Tasks</b>
+          <span>Discover opportunities</span>
+        </div>
+        <div class="task" onclick="switchTab('tasks')">
+          <div class="icon-box">02</div>
+          <b>Rewards</b>
+          <span>Demo rewards area</span>
+        </div>
+        <div class="task" onclick="switchTab('profile')">
+          <div class="icon-box">03</div>
+          <b>Referrals</b>
+          <span>Invite friends</span>
+        </div>
+        <div class="task" onclick="switchTab('wallet')">
+          <div class="icon-box">04</div>
+          <b>Wallet</b>
+          <span>View demo points</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tasks" class="page">
+    <h1>Tasks</h1>
+    <p>Try claiming a demo task to test point updates.</p>
+    <div class="section">
+      <div class="list-card">
+        <div class="list-left">
+          <div class="icon-box" style="margin:0;">+50</div>
+          <div>
+            <b style="font-size:14px;display:block;">Daily Demo Check-in</b>
+            <span style="font-size:12px;color:#75f5a4;">+50 EHP (Demo)</span>
+          </div>
+        </div>
+        <button class="btn-claim" onclick="claimDemo(this, 50)">Claim</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="wallet" class="page">
+    <h1>My Wallet</h1>
+    <p>Track your demo balance across sessions.</p>
+    <div class="balance">
+      <small>Available demo balance</small>
+      <div class="amount"><span id="walletPoints">100</span> EHP</div>
+      <div class="pill">These points cannot be withdrawn or exchanged</div>
+    </div>
+  </div>
+
+  <div id="profile" class="page">
+    <h1>My Profile</h1>
+    <div class="section">
+      <div class="list-card">
+        <div class="list-left">
+          <div class="icon-box" style="margin:0;">ID</div>
+          <div>
+            <b id="userName" style="font-size:15px;display:block;">EarnHub Member</b>
+            <span id="userHandle" style="font-size:12px;color:#7e9489;">Demo Community Account</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">EarnHub is currently a demo. No real earning, advertisements, deposits or withdrawals are active. Never pay anyone to access tasks.</p>
+
+  <nav>
+    <button class="nav-btn active" data-target="home" onclick="switchTab('home')">Home</button>
+    <button class="nav-btn" data-target="tasks" onclick="switchTab('tasks')">Tasks</button>
+    <button class="nav-btn" data-target="wallet" onclick="switchTab('wallet')">Wallet</button>
+    <button class="nav-btn" data-target="profile" onclick="switchTab('profile')">Profile</button>
+  </nav>
+
+  <script>
+    let balance = 100;
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById(tabId).classList.add('active');
+      document.querySelector('.nav-btn[data-target="' + tabId + '"]').classList.add('active');
+    }
+
+    function claimDemo(btn, reward) {
+      balance += reward;
+      document.getElementById('points').innerText = balance;
+      document.getElementById('walletPoints').innerText = balance;
+      btn.innerText = 'Claimed';
+      btn.disabled = true;
+    }
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      var tg = window.Telegram.WebApp;
+      tg.ready();
+      tg.expand();
+      var user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user) {
+        document.getElementById('greeting').innerText = 'Welcome, ' + user.first_name + '!';
+        document.getElementById('userName').innerText = (user.first_name + ' ' + (user.last_name || '')).trim();
+        if (user.username) {
+          document.getElementById('userHandle').innerText = '@' + user.username;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+
 
