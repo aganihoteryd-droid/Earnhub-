@@ -1,171 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#080c0a">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>EarnHub</title>
-  <script src="https://telegram.org"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: #080c0a; color: #f4f7f5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px 16px 96px; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .user-pill { display: flex; align-items: center; gap: 10px; }
-    .avatar { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, #4ade80, #16a34a); color: #05140b; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
-    .user-meta b { display: block; font-size: 14px; color: #fff; }
-    .status-tags { display: flex; gap: 6px; margin-top: 3px; }
-    .tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,0.07); color: #a3b8ad; }
-    .tag.live { background: rgba(74,222,128,0.15); color: #4ade80; }
-    .brand-mark { font-weight: 800; font-size: 16px; color: #4ade80; }
-
-    .hero { background: linear-gradient(155deg, #132a1e 0%, #0b1611 65%, #09110d 100%); border: 1px solid rgba(74,222,128,0.28); border-radius: 24px; padding: 22px; box-shadow: 0 16px 36px rgba(0,0,0,0.45); }
-    .hero-label { display: flex; justify-content: space-between; font-size: 12px; color: #94aba0; font-weight: 600; }
-    .usdt-main { font-size: 38px; font-weight: 800; margin: 10px 0 6px; letter-spacing: -1px; color: #ffffff; }
-    .usdt-main span { font-size: 18px; color: #fbbf24; }
-    .sub-pill { display: inline-block; background: rgba(251,191,36,0.12); color: #fbbf24; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; margin-bottom: 18px; }
-    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .act-btn { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: #f4f7f5; padding: 12px; border-radius: 14px; font-size: 13px; font-weight: 700; text-align: center; cursor: pointer; }
-    .act-btn.primary { background: #4ade80; color: #05140b; border: none; }
-
-    .card { background: #0e1612; border: 1px solid #1b2b23; border-radius: 20px; padding: 18px; margin-top: 16px; }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .card-head b { font-size: 15px; }
-    .card-head span { font-size: 12px; font-weight: 700; color: #4ade80; }
-    .bar-bg { width: 100%; height: 10px; background: #17261f; border-radius: 99px; overflow: hidden; margin: 10px 0 12px; }
-    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4ade80, #fbbf24); border-radius: 99px; transition: width 0.3s ease; }
-    .card-foot { display: flex; justify-content: space-between; font-size: 12px; color: #849c90; }
-
-    .slot-row { background: #0e1612; border: 1px solid #1b2b23; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .slot-left { display: flex; align-items: center; gap: 12px; }
-    .num-badge { width: 38px; height: 38px; border-radius: 12px; background: rgba(74,222,128,0.12); color: #4ade80; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
-    .watch-pill { background: #4ade80; color: #05140b; padding: 9px 15px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; user-select: none; }
-    .watch-pill.done { background: #1a2922; color: #657d71; pointer-events: none; }
-
-    .info-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid #16241d; font-size: 13px; }
-    .info-row:last-child { border-bottom: none; }
-    .info-row span { color: #849c90; }
-
-    .note { font-size: 11px; line-height: 1.5; color: #556b60; margin-top: 20px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.02); }
-
-    .bottom-nav { position: fixed; bottom: 12px; left: 14px; right: 14px; background: rgba(14,23,19,0.96); border: 1px solid #1f3329; border-radius: 20px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 100; }
-    .nav-item { color: #778f83; padding: 11px 4px; border-radius: 14px; font-size: 13px; font-weight: 700; text-align: center; cursor: pointer; user-select: none; }
-    .nav-item.active { background: #4ade80; color: #05140b; }
-    .page { display: none; }
-    .page.active { display: block; }
+    body { margin: 0; background: #080c0a; color: #f4f7f5; font-family: sans-serif; padding: 16px 16px 90px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #4ade80, #16a34a); color: #05140b; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+    .chip { background: #101c16; border: 1px solid #1f3329; padding: 6px 12px; border-radius: 99px; font-size: 12px; color: #4ade80; font-weight: 700; }
+    .hero { background: linear-gradient(155deg, #132a1e, #0b1611); border: 1px solid #264d39; border-radius: 22px; padding: 20px; }
+    .bal { font-size: 36px; font-weight: 800; margin: 8px 0; }
+    .bal span { font-size: 18px; color: #fbbf24; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .btn { background: #16261e; color: #fff; padding: 12px; border-radius: 12px; text-align: center; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn.green { background: #4ade80; color: #05140b; }
+    .card { background: #0e1612; border: 1px solid #1b2b23; border-radius: 18px; padding: 16px; margin-top: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    .bar { height: 10px; background: #17261f; border-radius: 99px; overflow: hidden; margin: 10px 0; }
+    .fill { height: 100%; width: 0%; background: #4ade80; transition: 0.3s; }
+    .slot { background: #0e1612; border: 1px solid #1b2b23; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .watch { background: #4ade80; color: #05140b; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .watch.done { background: #1a2922; color: #657d71; pointer-events: none; }
+    .inp { width: 100%; background: #080c0a; border: 1px solid #1f3329; color: #fff; padding: 12px; border-radius: 10px; margin: 10px 0; }
+    .nav { position: fixed; bottom: 12px; left: 14px; right: 14px; background: #0e1713; border: 1px solid #1f3329; border-radius: 18px; display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 6px; }
+    .tab { text-align: center; padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #778f83; cursor: pointer; }
+    .tab.on { background: #4ade80; color: #05140b; }
+    .pg { display: none; }
+    .pg.on { display: block; }
+    .note { font-size: 11px; color: #556b60; margin-top: 18px; line-height: 1.4; }
   </style>
 </head>
 <body>
-
-  <div class="top-bar">
-    <div class="user-pill">
-      <div class="avatar" id="avatarLetter">E</div>
-      <div class="user-meta">
-        <b id="userName">EarnHub Member</b>
-        <div class="status-tags"><span class="tag">Telegram</span><span class="tag live">Demo Mode</span></div>
-      </div>
-    </div>
-    <div class="brand-mark">EarnHub</div>
+  <div class="top">
+    <div class="brand"><div class="logo">EH</div><div><b>EarnHub</b><br><small style="color:#4ade80;">DEMO MODE</small></div></div>
+    <div class="chip">0.0005 / Ad</div>
   </div>
 
-  <div id="home" class="page active">
+  <div id="p1" class="pg on">
     <div class="hero">
-      <div class="hero-label">
-        <span>Demo USDT Balance</span>
-        <span>Non-Withdrawable</span>
-      </div>
-      <div class="usdt-main"><span id="usdtBalance" style="font-size:38px;color:#fff;">0.0050</span> <span>USDT</span></div>
-      <div class="sub-pill">+0.0005 USDT per verified ad (Demo)</div>
-      <div class="action-row">
-        <div class="act-btn primary" onclick="switchTab('earn')">Watch Ads (5)</div>
-        <div class="act-btn" onclick="switchTab('profile')">Invite Friends</div>
+      <small style="color:#849c90;">Demo USDT Balance (Non-Withdrawable)</small>
+      <div class="bal"><b id="usdt">0.0050</b> <span>USDT</span></div>
+      <div class="btns">
+        <div class="btn green" onclick="go('p2',1)">Watch Ads (5)</div>
+        <div class="btn" onclick="go('p3',2)">Withdraw</div>
       </div>
     </div>
-
     <div class="card">
-      <div class="card-head">
-        <b>Daily Ad Limit</b>
-        <span id="adCountLabel">0 / 5 Watched</span>
-      </div>
-      <div class="bar-bg"><div class="bar-fill" id="adProgressBar"></div></div>
-      <div class="card-foot">
-        <span>Max Daily: 0.0025 USDT</span>
-        <span id="remainingLabel">5 ads left today</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <b>Transparent Reward Model</b>
-        <span style="color:#fbbf24;">Preview</span>
-      </div>
-      <p style="font-size:13px;color:#8fa69b;margin:0;line-height:1.5;">
-        EarnHub shares real advertising revenue with active members. Complete up to 5 daily ad tasks to build your balance once live ad partners are activated.
-      </p>
+      <div class="row"><b>Daily Ad Limit</b><b id="cnt" style="color:#4ade80;">0 / 5</b></div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <small style="color:#849c90;">Watch up to 5 ads daily to earn demo USDT.</small>
     </div>
   </div>
 
-  <div id="earn" class="page">
-    <div class="card-head" style="margin-bottom:14px;">
-      <b style="font-size:18px;">Daily Ad Tasks (Max 5/Day)</b>
-      <span id="earnTabCounter">0 / 5</span>
-    </div>
-    <div id="adSlotsContainer"></div>
+  <div id="p2" class="pg">
+    <div class="row" style="margin-bottom:12px;"><b>Daily Ad Tasks</b><b id="cnt2" style="color:#4ade80;">0 / 5</b></div>
+    <div id="slots"></div>
   </div>
 
-  <div id="profile" class="page">
+  <div id="p3" class="pg">
     <div class="card" style="margin-top:0;">
-      <div class="card-head"><b>Account & Payout Status</b><span>Demo</span></div>
-      <div class="info-row"><span>Telegram Name</span><b id="profName">EarnHub Member</b></div>
-      <div class="info-row"><span>Telegram ID</span><b id="profId">Not Connected</b></div>
-      <div class="info-row"><span>Daily Ad Cap</span><b>5 Ads / Day</b></div>
-      <div class="info-row"><span>Withdrawals</span><b style="color:#fbbf24;">Locked in Demo</b></div>
+      <div class="row"><b>Withdraw USDT</b><b style="color:#fbbf24;">Min: 1.00 USDT</b></div>
+      <input class="inp" placeholder="USDT (TON / BEP-20) Address" disabled>
+      <div class="btn" onclick="alert('Withdrawals are locked in Demo Mode until real ads and database are connected.')">Request Payout (Demo)</div>
     </div>
-
     <div class="card">
-      <div class="card-head"><b>Referral Program</b><span style="color:#fbbf24;">Coming Soon</span></div>
-      <p style="font-size:12px;color:#849c90;margin:0 0 10px;">Your invite link will activate when database tracking is connected:</p>
-      <div style="background:#080c0a;padding:10px;border-radius:10px;font-size:12px;color:#4ade80;">https://t.me</div>
+      <div class="row" style="margin-bottom:8px;"><span>Daily Limit</span><b>5 Ads / Day</b></div>
+      <div class="row"><span>Reward Rate</span><b style="color:#fbbf24;">0.0005 USDT / Ad</b></div>
     </div>
   </div>
 
-  <p class="note">EarnHub is currently a non-commercial demo. No real ads, deposits, or withdrawals are active yet. Never pay anyone to access tasks.</p>
+  <p class="note">EarnHub is currently a non-commercial demo. No real ads, deposits, or payouts are active yet. Never pay anyone to access tasks.</p>
 
-  <div class="bottom-nav">
-    <div class="nav-item active" data-target="home" onclick="switchTab('home')">Home</div>
-    <div class="nav-item" data-target="earn" onclick="switchTab('earn')">Earn (5)</div>
-    <div class="nav-item" data-target="profile" onclick="switchTab('profile')">Profile</div>
+  <div class="nav">
+    <div class="tab on" onclick="go('p1',0)">Home</div>
+    <div class="tab" onclick="go('p2',1)">Earn (5)</div>
+    <div class="tab" onclick="go('p3',2)">Withdraw</div>
   </div>
 
   <script>
-    var usdt = 0.0050;
-    var adsWatched = 0;
-    var REWARD = 0.0005;
-
-    var container = document.getElementById('adSlotsContainer');
+    var u = 0.005, w = 0, s = document.getElementById('slots');
     for (var i = 1; i <= 5; i++) {
-      var row = document.createElement('div');
-      row.className = 'slot-row';
-      row.innerHTML = '<div class="slot-left"><div class="num-badge">#' + i + '</div><div><b style="font-size:14px;display:block;">Rewarded Ad #' + i + '</b><span style="font-size:12px;color:#fbbf24;">+0.0005 USDT (Demo)</span></div></div><div class="watch-pill" onclick="watchDemoAd(this)">Watch Ad</div>';
-      container.appendChild(row);
+      s.innerHTML += '<div class="slot"><div><b>Rewarded Ad #' + i + '</b><br><small style="color:#fbbf24;">+0.0005 USDT</small></div><div class="watch" onclick="play(this)">Watch Ad</div></div>';
     }
-
-    function updateUI() {
-      document.getElementById('usdtBalance').innerText = usdt.toFixed(4);
-      document.getElementById('adCountLabel').innerText = adsWatched + ' / 5 Watched';
-      document.getElementById('earnTabCounter').innerText = adsWatched + ' / 5';
-      document.getElementById('remainingLabel').innerText = (5 - adsWatched) + ' ads left today';
-      document.getElementById('adProgressBar').style.width = (adsWatched * 20) + '%';
+    function go(id, idx) {
+      document.querySelectorAll('.pg').forEach(e => e.classList.remove('on'));
+      document.querySelectorAll('.tab').forEach(e => e.classList.remove('on'));
+      document.getElementById(id).classList.add('on');
+      document.querySelectorAll('.tab')[idx].classList.add('on');
     }
-
-    function switchTab(tabId) {
-      document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
-      document.querySelectorAll('.nav-item').forEach(function(b) { b.classList.remove('active'); });
-      document.getElementById(tabId).classList.add('active');
-      document.querySelector('.nav-item[data-target="' + tabId + '"]').classList.add('active');
-    }
-
-    function watchDemoAd(btn) {
-      if (adsWatched >= 5 || btn.classList.contains('done')) return;
-      btn.innerText = 'Playing...';
+    function play(el) {
+      if (w >= 5 || el.classList.contains('done')) return;
+      el.innerText = 'Playing...';
       setTimeout(function() {
-        adsWatched += 1;
+        w++; u += 0.0005;
+        el.innerText = 'Claimed'; el.classList.add('done');
+        document.getElementById('usdt').innerText = u.toFixed(4);
+        document.getElementById('cnt').innerText = w + ' / 5';
+        document.getElementById('cnt2').innerText = w + ' / 5';
+        document.getElementById('fill').style.width = (w * 20) + '%';
+      }, 600);
+    }
+  </script>
+</body>
+</html>
