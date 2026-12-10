@@ -255,23 +255,7 @@
       document.getElementById('walletPoints').innerText = balance;
       btn.innerText = 'Claimed';
       btn.disabled = true;
-    }
+    
 
-    if (window.Telegram && window.Telegram.WebApp) {
-      var tg = window.Telegram.WebApp;
-      tg.ready();
-      tg.expand();
-      var user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user) {
-        document.getElementById('greeting').innerText = 'Welcome, ' + user.first_name + '!';
-        document.getElementById('userName').innerText = (user.first_name + ' ' + (user.last_name || '')).trim();
-        if (user.username) {
-          document.getElementById('userHandle').innerText = '@' + user.username;
-        }
-      }
-    }
-  </script>
-</body>
-</html>
 
 
